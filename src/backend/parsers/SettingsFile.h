@@ -39,6 +39,7 @@ enum class ConfigEntryGeneralOption : unsigned char {
     MOUSE_SUPPORT,
     VERIFY_FILES,
     SHOW_MISSING_GAMES,
+    ANDROID_EXPAND_TO_CUTOUT,
     LOCALE,
     THEME,
 };

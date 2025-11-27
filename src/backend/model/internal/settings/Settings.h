@@ -45,6 +45,9 @@ class Settings : public QObject {
     Q_PROPERTY(bool showMissingGames
                READ showMissingGames WRITE setShowMissingGames
                NOTIFY showMissingGamesChanged)
+    Q_PROPERTY(bool androidExpandToCutout
+               READ androidExpandToCutout WRITE setAndroidExpandToCutout
+               NOTIFY androidExpandToCutoutChanged)
     Q_PROPERTY(QStringList gameDirs READ gameDirs NOTIFY gameDirsChanged)
     Q_PROPERTY(QStringList androidGrantedDirs READ androidGrantedDirs NOTIFY androidDirsChanged)
 
@@ -69,6 +72,9 @@ public:
     bool showMissingGames() const { return AppSettings::general.show_missing_games; }
     void setShowMissingGames(bool);
 
+    bool androidExpandToCutout() const { return AppSettings::general.android_expand_to_cutout; }
+    void setAndroidExpandToCutout(bool);
+
     QStringList gameDirs() const;
     Q_INVOKABLE void addGameDir(const QString&);
     Q_INVOKABLE void removeGameDirs(const QVariantList&);
@@ -83,6 +89,7 @@ signals:
     void mouseSupportChanged();
     void verifyFilesChanged();
     void showMissingGamesChanged();
+    void androidExpandToCutoutChanged();
     void gameDirsChanged();
     void androidDirsChanged();
     void providerReloadingRequested();

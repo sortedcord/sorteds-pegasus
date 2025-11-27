@@ -43,6 +43,7 @@ struct General {
     bool mouse_support = true;
     bool verify_files = true;
     bool show_missing_games = false;
+    bool android_expand_to_cutout = false;
     QString locale;
     QString theme;
 

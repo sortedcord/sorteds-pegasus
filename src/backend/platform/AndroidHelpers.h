@@ -35,4 +35,6 @@ QString run_am_call(const QStringList&);
 QString to_content_uri(const QString&);
 QString to_document_uri(const QString&);
 
+void set_cutout_mode(bool enabled);
+
 } // namespace android
