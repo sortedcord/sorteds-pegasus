@@ -208,4 +208,16 @@ QString to_document_uri(const QString& path)
     return uri_str;
 }
 
+void set_cutout_mode(bool enabled)
+{
+    static constexpr auto JNI_METHOD = "setCutoutMode";
+    static constexpr auto JNI_SIGNATURE = "(Z)V";
+
+    QAndroidJniObject::callStaticMethod<void>(
+        jni_classname(),
+        JNI_METHOD,
+        JNI_SIGNATURE,
+        enabled);
+}
+
 } // namespace android

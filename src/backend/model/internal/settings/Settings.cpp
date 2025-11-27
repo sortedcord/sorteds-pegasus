@@ -76,6 +76,9 @@ Settings::Settings(QObject* parent)
 void Settings::postInit()
 {
     change_mouse_support(AppSettings::general.mouse_support);
+#ifdef Q_OS_ANDROID
+    android::set_cutout_mode(AppSettings::general.android_expand_to_cutout);
+#endif
 
     m_themes.postInit();
 }
@@ -124,6 +127,21 @@ void Settings::setShowMissingGames(bool new_val)
     AppSettings::save_config();
 
     emit showMissingGamesChanged();
+}
+
+void Settings::setAndroidExpandToCutout(bool new_val)
+{
+    if (new_val == AppSettings::general.android_expand_to_cutout)
+        return;
+
+    AppSettings::general.android_expand_to_cutout = new_val;
+    AppSettings::save_config();
+
+#ifdef Q_OS_ANDROID
+    android::set_cutout_mode(new_val);
+#endif
+
+    emit androidExpandToCutoutChanged();
 }
 
 QStringList Settings::gameDirs() const

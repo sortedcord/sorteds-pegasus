@@ -38,6 +38,7 @@ import android.os.Environment;
 import android.os.storage.StorageManager;
 import android.os.storage.StorageVolume;
 import android.provider.Settings;
+import android.view.WindowManager;
 import androidx.core.content.FileProvider;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -261,5 +262,19 @@ public class MainActivity extends org.qtproject.qt5.android.bindings.QtActivity 
             "org.pegasus_frontend.android.files",
             new File(path));
         return uri.toString();
+    }
+
+
+    public static void setCutoutMode(boolean enabled) {
+        if (m_self == null || Build.VERSION.SDK_INT < 28)
+            return;
+
+        m_self.runOnUiThread(() -> {
+            WindowManager.LayoutParams params = m_self.getWindow().getAttributes();
+            params.layoutInDisplayCutoutMode = enabled
+                ? WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                : WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT;
+            m_self.getWindow().setAttributes(params);
+        });
     }
 }

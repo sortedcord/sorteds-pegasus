@@ -70,6 +70,7 @@ ConfigEntryMaps::ConfigEntryMaps()
         { QStringLiteral("input-mouse-support"), GeneralOption::MOUSE_SUPPORT },
         { QStringLiteral("verify-files"), GeneralOption::VERIFY_FILES },
         { QStringLiteral("show-missing-games"), GeneralOption::SHOW_MISSING_GAMES },
+        { QStringLiteral("android-expand-to-cutout"), GeneralOption::ANDROID_EXPAND_TO_CUTOUT },
         { QStringLiteral("locale"), GeneralOption::LOCALE },
         { QStringLiteral("theme"), GeneralOption::THEME },
     }
@@ -178,6 +179,10 @@ void LoadContext::handle_general_attrib(const size_t lineno, const QString& key,
             break;
         case ConfigEntryGeneralOption::SHOW_MISSING_GAMES:
             if (!store_bool_maybe(val, AppSettings::general.show_missing_games))
+                log_needs_bool(lineno, key);
+            break;
+        case ConfigEntryGeneralOption::ANDROID_EXPAND_TO_CUTOUT:
+            if (!store_bool_maybe(val, AppSettings::general.android_expand_to_cutout))
                 log_needs_bool(lineno, key);
             break;
         case ConfigEntryGeneralOption::LOCALE:
@@ -313,6 +318,7 @@ void SaveContext::print_general(QTextStream& stream) const
         { GeneralOption::MOUSE_SUPPORT, AppSettings::general.mouse_support ? STR_TRUE : STR_FALSE },
         { GeneralOption::VERIFY_FILES, AppSettings::general.verify_files ? STR_TRUE : STR_FALSE },
         { GeneralOption::SHOW_MISSING_GAMES, AppSettings::general.show_missing_games ? STR_TRUE : STR_FALSE },
+        { GeneralOption::ANDROID_EXPAND_TO_CUTOUT, AppSettings::general.android_expand_to_cutout ? STR_TRUE : STR_FALSE },
         { GeneralOption::LOCALE, AppSettings::general.locale },
         { GeneralOption::THEME, theme_path },
     };

@@ -88,6 +88,15 @@ FocusScope {
             boolSetter: (val) => Internal.settings.fullscreen = val
             section: "general"
         },
+        SettingsEntry {
+            label: QT_TR_NOOP("Expand To Cutout Area")
+            desc: QT_TR_NOOP("Expands the display area to include the cutout (or notch) area.")
+            type: SettingsEntry.Type.Bool
+            boolValue: Internal.settings.androidExpandToCutout
+            boolSetter: (val) => Internal.settings.androidExpandToCutout = val
+            section: "general"
+            visible: Qt.platform.os === "android"
+        },
 
         SettingsEntry {
             label: QT_TR_NOOP("Change controls...")
